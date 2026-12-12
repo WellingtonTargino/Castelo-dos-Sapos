@@ -38,7 +38,7 @@
     <title>Torre dos Sapos</title>
     <meta
       name="claude:search"
-      content="Jogo 3D em primeira pessoa: labirinto em forma de castelo com dez andares. O jogador começa sem arma e acha em baús um estilingue, uma caixa de fósforo e um boomerangue para enfrentar sapos, morcegos e cogumelos, acende velas em salas escuras, encontra três anciões (azul, vermelho e amarelo) que dão chaves ao acertar perguntas, charadas e pegadinhas bíblicas, e abre a porta para subir. Funciona no celular (joystick e botões) e no computador (WASD e mouse). Parecido com jogos de labirinto estilo dungeon."
+      content="Jogo 3D em primeira pessoa: labirinto em forma de castelo com dez andares. Há quatro modos de jogo (Pacífico, Iniciante, Normal e Mestre). O jogador começa sem arma e acha em baús um estilingue, uma caixa de fósforo e um boomerangue para enfrentar sapos, morcegos e cogumelos, acende velas em salas escuras, encontra três anciões (azul, vermelho e amarelo) que dão chaves ao acertar perguntas, charadas e pegadinhas bíblicas, e abre a porta para subir. Funciona no celular (joystick e botões) e no computador (WASD e mouse). Parecido com jogos de labirinto estilo dungeon."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -633,6 +633,52 @@
         height: 22px;
         margin-top: 1px;
       }
+      .modes {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      @media (max-width: 420px) {
+        .modes {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .mode {
+        appearance: none;
+        padding: 12px 4px;
+        border-radius: 12px 12px 12px 4px;
+        border: 2px solid var(--line);
+        background: rgba(8, 18, 24, 0.55);
+        color: var(--fg);
+        font-family: var(--display);
+        font-size: 1.05rem;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      .mode[aria-checked="true"] {
+        border-color: var(--frog);
+        background: rgba(143, 224, 90, 0.16);
+        color: var(--frog);
+      }
+      .mode#mMaster[aria-checked="true"] {
+        border-color: var(--danger);
+        background: rgba(255, 111, 97, 0.14);
+        color: var(--danger);
+      }
+      .mode:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 2px;
+      }
+      .modedesc {
+        margin: 0;
+        min-height: 2.7em;
+        text-align: center;
+        color: var(--muted);
+        font-weight: 700;
+        font-size: 0.92rem;
+        text-wrap: balance;
+      }
       .tips {
         font-size: 0.85rem;
         color: var(--muted);
@@ -1093,67 +1139,45 @@
             <circle cx="104" cy="131.4" r="1.5" fill="#111" />
           </svg>
           <h1>Torre dos Sapos</h1>
-          <p class="lead">
-            Suba até o 10º andar do castelo. Cada porta pede três chaves,
-            guardadas por anciões.
-          </p>
-          <ul class="rules">
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M4.5 15.5c-1.3-4.6 2.2-9 7.6-9 4.8 0 8.4 2.4 7.4 6.8-.9 3.8-4.4 6.2-8.6 6.2-3.4 0-5.5-1.2-6.4-4z"
-                  fill="#b9b3a5"
-                /></svg
-              ><span
-                ><b>Pedrinhas</b> ficam espalhadas pelo chão. Pegue de passagem
-                e use no estilingue.</span
-              >
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <ellipse cx="12" cy="15" rx="9" ry="6" fill="#5cc04a" />
-                <circle cx="8" cy="9" r="3" fill="#f4f7e8" />
-                <circle cx="16" cy="9" r="3" fill="#f4f7e8" />
-                <circle cx="8" cy="9.3" r="1.3" fill="#111" />
-                <circle cx="16" cy="9.3" r="1.3" fill="#111" /></svg
-              ><span
-                ><b>Sapos</b> perseguem você pelo castelo. Cada pedrada acerta
-                de longe.</span
-              >
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle
-                  cx="7.5"
-                  cy="7.5"
-                  r="4.4"
-                  fill="none"
-                  stroke="#5b92ff"
-                  stroke-width="2.6"
-                />
-                <path
-                  d="M10.8 10.8L21 21M16.5 16.5l3-3M13.6 13.6l2.4-2.4"
-                  fill="none"
-                  stroke="#f5c931"
-                  stroke-width="2.6"
-                  stroke-linecap="round"
-                /></svg
-              ><span
-                ><b>Três anciões</b> dão as chaves azul, vermelha e amarela se
-                você acertar a pergunta de cada um. Com as três chaves a porta
-                abre.</span
-              >
-            </li>
-          </ul>
-          <p class="tips tips-touch">
-            Joystick à esquerda para andar. Arraste a tela para olhar em volta.
-            Você começa sem arma: procure os baús.
-          </p>
-          <p class="tips tips-key">
-            WASD anda, mouse olha, E fala, abre baús e portas. Com o estilingue:
-            clique ou Espaço atira, X troca a munição. Com a caixa de fósforo: F
-            acende o palito. Com o boomerangue: B ou botão direito.
-          </p>
+          <div class="modes" role="radiogroup" aria-label="Dificuldade">
+            <button
+              type="button"
+              class="mode"
+              role="radio"
+              aria-checked="false"
+              id="mPeace"
+            >
+              Pacífico
+            </button>
+            <button
+              type="button"
+              class="mode"
+              role="radio"
+              aria-checked="false"
+              id="mEasy"
+            >
+              Iniciante
+            </button>
+            <button
+              type="button"
+              class="mode"
+              role="radio"
+              aria-checked="true"
+              id="mNormal"
+            >
+              Normal
+            </button>
+            <button
+              type="button"
+              class="mode"
+              role="radio"
+              aria-checked="false"
+              id="mMaster"
+            >
+              Mestre
+            </button>
+          </div>
+          <p class="modedesc" id="modeDesc" aria-live="polite"></p>
           <p id="err" hidden></p>
           <button class="btn" id="go" type="button">Entrar no castelo</button>
         </div>
@@ -1205,7 +1229,7 @@
 
       <div class="screen" id="over" hidden>
         <div class="card">
-          <h1 style="color: var(--danger)">Eles pegaram você</h1>
+          <h1 style="color: var(--danger)">Os sapos pegaram você</h1>
           <p class="lead">
             Você ficou sem vidas no andar <span id="overFloor">1</span>. Respire
             fundo e tente de novo.
@@ -3336,6 +3360,53 @@
           floorIdx = 0,
           cfg = FLOORS[0],
           maze = null;
+        let mode = "normal";
+        /* Pacífico: só salas e anciões. Iniciante: sem morcegos e sem salas escuras. Mestre: tudo em todos os andares, só palitos e as perguntas mais difíceis. */
+        function getCfg(fi) {
+          const b = FLOORS[fi];
+          if (mode === "normal") return b;
+          const c = Object.assign({}, b);
+          if (mode === "peace") {
+            c.frogs = 0;
+            c.bats = 0;
+            c.shrooms = 0;
+            c.dark = 0;
+            c.pebbles = 0;
+            c.sticks = 0;
+            c.noChest = true;
+          } else if (mode === "easy") {
+            c.bats = 0;
+            c.dark = 0;
+            if (!b.frogs) {
+              c.frogs = Math.round(2 + fi * 0.5);
+              c.fhp = Math.min(12, 6 + 3 * Math.floor(fi / 3));
+              c.spd = 2.9 + fi * 0.15;
+            }
+          } else {
+            c.frogs = b.frogs || Math.round(2 + fi * 0.5);
+            c.fhp = b.fhp || Math.min(12, 6 + 3 * Math.floor(fi / 3));
+            c.spd = b.spd || 2.9 + fi * 0.15;
+            c.bats = b.bats || Math.round(3 + fi * 0.5);
+            c.bhp = b.bhp || (fi < 4 ? 3 : fi < 8 ? 6 : 9);
+            c.bspd = b.bspd || 4.2 + fi * 0.15;
+            c.shrooms = b.shrooms || 8 + fi;
+            c.dark = Math.max(b.dark || 0, fi < 2 ? 0.3 : 0.5);
+            c.sticks = (b.sticks || 6) + Math.ceil((b.pebbles || 0) / 2);
+            c.pebbles = 0;
+            c.noEmber = true;
+          }
+          return c;
+        }
+        function qPool(id, fi) {
+          return mode === "master"
+            ? POOLS[id][7].concat(POOLS[id][8])
+            : POOLS[id][fi];
+        }
+        function topUp() {
+          if (!P.has.sling) return;
+          if (mode === "master") P.sticks = Math.max(P.sticks, 4);
+          else P.ammo = Math.max(P.ammo, 3);
+        }
         let world = null,
           fx = null,
           colliders = [],
@@ -3360,8 +3431,9 @@
           cellDark = null,
           cellLit = null,
           chest = null,
-          boom = null;
-        const CHEST_AT = { 0: "sling", 2: "box", 5: "boom" };
+          boom = null,
+          caps = [];
+        const CHEST_AT = { 0: "sling", 2: "box", 4: "boom" };
         const chestOpened = new Array(NF).fill(false);
         const MAXSTICK = 40,
           BURN = 8;
@@ -3483,6 +3555,7 @@
           cellLit = null;
           chest = null;
           boom = null;
+          caps = [];
         }
         function pushFace(g, p0, p1, p2, p3, n, ua, va) {
           const b = g.pos.length / 3,
@@ -3824,7 +3897,7 @@
         function buildFloor(fi) {
           clearWorld();
           floorIdx = fi;
-          cfg = FLOORS[fi];
+          cfg = getCfg(fi);
           const n = cfg.n,
             rand = mulberry32(runSeed + fi * 977);
           maze = genMaze(n, rand, cfg.braid);
@@ -3982,6 +4055,23 @@
             ribList.push({ x: p.cx + ox * off, y: 0, z: p.cz + oz * off, ry });
             ribList.push({ x: p.cx - ox * off, y: 0, z: p.cz - oz * off, ry });
           });
+          passages.forEach((p) => {
+            caps.push(
+              p.v
+                ? {
+                    x0: p.cx - T / 2 - 0.05,
+                    x1: p.cx + T / 2 + 0.05,
+                    z0: p.cz - R,
+                    z1: p.cz + R,
+                  }
+                : {
+                    x0: p.cx - R,
+                    x1: p.cx + R,
+                    z0: p.cz - T / 2 - 0.05,
+                    z1: p.cz + T / 2 + 0.05,
+                  },
+            );
+          });
           instMesh(
             ARCH_FILL,
             new THREE.MeshLambertMaterial({ map: archTex }),
@@ -4100,7 +4190,7 @@
 
           /* baú: célula escolhida cedo, para nunca ficar no escuro */
           let chestCell = null;
-          if (CHEST_AT[fi]) {
+          if (CHEST_AT[fi] && !cfg.noChest) {
             const lo = fi === 0 ? 2 : 3,
               hi = fi === 0 ? 3 : 99;
             let cs = [];
@@ -4228,7 +4318,7 @@
           finishFix(
             "sc",
             instMesh(SCONCE.flame, flameMat, sconceL),
-            instMesh(SCONCE.flame, emberMat, sconceL),
+            cfg.noEmber ? null : instMesh(SCONCE.flame, emberMat, sconceL),
           );
 
           /* estandartes e vitrais nas paredes fechadas */
@@ -4349,13 +4439,13 @@
           finishFix(
             "ch",
             instMesh(CHAND.flame, flameMat, chL),
-            instMesh(CHAND.flame, emberMat, chL),
+            cfg.noEmber ? null : instMesh(CHAND.flame, emberMat, chL),
           );
           instMesh(CAND.body, ornMat, caL);
           finishFix(
             "ca",
             instMesh(CAND.flame, flameMat, caL),
-            instMesh(CAND.flame, emberMat, caL),
+            cfg.noEmber ? null : instMesh(CAND.flame, emberMat, caL),
           );
 
           /* porta com arco, escada e meta */
@@ -4524,7 +4614,7 @@
           const near = all.filter((c) => m.dist[c[1]][c[0]] <= 3);
           shuffle(near);
           const placed = [];
-          for (let i = 0; i < Math.min(3, near.length); i++)
+          for (let i = 0; i < Math.min(3, near.length, cfg.pebbles); i++)
             placed.push(near[i]);
           for (let i = placed.length; i < cfg.pebbles; i++)
             placed.push(all[Math.floor(rand() * all.length)]);
@@ -4533,7 +4623,8 @@
             spawnPebble(cc[0] + (rand() - 0.5) * 4, cc[1] + (rand() - 0.5) * 4);
           });
           /* palitos de fósforo espalhados */
-          const stickCells = near.slice(3, 5);
+          const stickCells =
+            cfg.pebbles > 0 ? near.slice(3, 5) : near.slice(0, 3);
           for (let i = 0; i < (cfg.sticks || 0); i++) {
             const c =
               i < stickCells.length
@@ -4715,7 +4806,7 @@
                 done: !!keyState[fi][K.id],
                 q: null,
                 di: 0,
-                deck: shuffle(POOLS[K.id][fi].slice()),
+                deck: shuffle(qPool(K.id, fi).slice()),
                 anim: null,
                 col: { x0: 0, x1: 0, z0: 0, z1: 0, on: true },
                 scl: 1,
@@ -4964,7 +5055,10 @@
               12,
               3,
             );
-            if (f.type === "frog") spawnPebble(f.x, f.z);
+            if (f.type === "frog") {
+              if (mode === "master") spawnPickup(f.x, f.z, "match", 1);
+              else spawnPebble(f.x, f.z);
+            }
           } else sfx.hit();
         }
         function popShroom(sh, hurtPlayer) {
@@ -5038,8 +5132,10 @@
           darkLv += (tgt - darkLv) * Math.min(1, dt * 2.6);
           const k = darkLv,
             sky = cfg && cfg.sky;
-          ambient.intensity = (sky ? 0.85 : 0.5) * (1 - 0.9 * k);
-          lamp.intensity = 1.15 * (1 - 0.82 * k) + (lit ? 0.55 * k : 0);
+          const dm = cfg && cfg.noEmber ? 1 : 0;
+          ambient.intensity = (sky ? 0.85 : 0.5) * (1 - (0.9 + 0.07 * dm) * k);
+          lamp.intensity =
+            1.15 * (1 - (0.82 + 0.08 * dm) * k) + (lit ? 0.55 * k : 0);
           lamp.distance = 20 - 13 * k + (lit ? 6 * k : 0);
           scene.fog.near = (sky ? 10 : 6) * (1 - 0.6 * k);
           scene.fog.far = (sky ? 54 : 34) * (1 - 0.62 * k);
@@ -5057,6 +5153,7 @@
         /* ---------- palito aceso ---------- */
         function setSel(v) {
           if (v === "match" && P.sel !== "match" && !P.has.sling) return;
+          if (v === "stone" && mode === "master") return;
           if (P.sel === "match" && v !== "match" && ms.lit) {
             ms.lit = false;
             ms.burnt = true;
@@ -5065,7 +5162,7 @@
           updateHUD();
         }
         function toggleAmmo() {
-          if (state !== "play") return;
+          if (state !== "play" || mode === "master") return;
           if (!P.has.sling) {
             toast("Você ainda não tem o estilingue.");
             return;
@@ -5120,8 +5217,50 @@
 
         /* ---------- boomerangue ---------- */
         const BSPD = 15,
-          BOOM_OUT = 0.85,
-          BOOM_MAX = 3.4;
+          BOOM_OUT = 1.0,
+          BOOM_MAX = 3.6,
+          BOOM_LO = 0.2,
+          BOOM_HI = H - 0.35;
+        /* direção do lançamento: segue a mira (inclusive para cima e para baixo); se há inimigo na mira, vai até ele */
+        function boomDir(oy) {
+          const cp = Math.cos(P.pitch);
+          let dx = -Math.sin(P.yaw) * cp,
+            dy = Math.sin(P.pitch),
+            dz = -Math.cos(P.yaw) * cp;
+          let best = null,
+            bestA = 0.2;
+          for (let i = 0; i < frogs.length; i++) {
+            const f = frogs[i];
+            if (f.dead) continue;
+            const ex = f.x - P.x,
+              ez = f.z - P.z,
+              d = Math.hypot(ex, ez);
+            if (d > 16 || d < 0.4) continue;
+            const a = Math.abs(angDiff(Math.atan2(-ex, -ez), P.yaw));
+            if (a < bestA && clearSeg(P.x, P.z, f.x, f.z)) {
+              best = f;
+              bestA = a;
+            }
+          }
+          if (best) {
+            const ex = best.x - P.x,
+              ey = (best.type === "bat" ? best.y : 0.55) - oy,
+              ez = best.z - P.z,
+              l = Math.hypot(ex, ey, ez) || 1;
+            dx = ex / l;
+            dy = ey / l;
+            dz = ez / l;
+          }
+          return [dx, dy, dz];
+        }
+        function capHit(x, y, z) {
+          if (y < SPY + 0.8) return false;
+          for (let i = 0; i < caps.length; i++) {
+            const c = caps[i];
+            if (x > c.x0 && x < c.x1 && z > c.z0 && z < c.z1) return true;
+          }
+          return false;
+        }
         function throwBoom() {
           if (state !== "play") return;
           if (!P.has.boom) {
@@ -5129,21 +5268,25 @@
             return;
           }
           if (boom || P.cdB > 0) return;
-          const dx = -Math.sin(P.yaw),
-            dz = -Math.cos(P.yaw);
+          const oy = 1.15,
+            d = boomDir(oy);
           const mesh = new THREE.Mesh(BOOM_G, ornMat);
           fx.add(mesh);
+          const hz = Math.hypot(d[0], d[2]) || 1;
           boom = {
-            x: P.x + dx * 0.7,
-            z: P.z + dz * 0.7,
-            vx: dx * BSPD,
-            vz: dz * BSPD,
+            x: P.x + (d[0] / hz) * 0.7,
+            y: oy + d[1] * 0.7,
+            z: P.z + (d[2] / hz) * 0.7,
+            vx: d[0] * BSPD,
+            vy: d[1] * BSPD,
+            vz: d[2] * BSPD,
             t: 0,
             ret: false,
             mesh,
             pos: new THREE.Vector3(),
           };
-          mesh.position.set(boom.x, 1.15, boom.z);
+          boom.y = clamp(boom.y, BOOM_LO, BOOM_HI);
+          mesh.position.set(boom.x, boom.y, boom.z);
           sfx.boom();
         }
         function endBoom(caught) {
@@ -5160,14 +5303,17 @@
           const b = boom;
           b.t += dt;
           if (!b.ret && b.t > BOOM_OUT) b.ret = true;
-          const dxp = P.x - b.x,
+          const ty = 1.15,
+            dxp = P.x - b.x,
+            dyp = ty - b.y,
             dzp = P.z - b.z,
-            dp = Math.hypot(dxp, dzp) || 1e-3;
+            dp = Math.hypot(dxp, dyp, dzp) || 1e-3;
           if (b.ret) {
             const k = Math.min(1, dt * 3.2);
             b.vx += ((dxp / dp) * BSPD - b.vx) * k;
+            b.vy += ((dyp / dp) * BSPD - b.vy) * k;
             b.vz += ((dzp / dp) * BSPD - b.vz) * k;
-            if (dp < 0.85 || b.t > BOOM_MAX) {
+            if (dp < 0.95 || b.t > BOOM_MAX) {
               endBoom(true);
               return;
             }
@@ -5176,41 +5322,53 @@
             sd = dt / steps;
           for (let i = 0; i < steps; i++) {
             const nx = b.x + b.vx * sd;
-            if (hitsWall(nx, b.z)) {
+            if (hitsWall(nx, b.z) || capHit(nx, b.y, b.z)) {
               b.vx = -b.vx;
-              b.vz += (Math.random() - 0.5) * 1.5;
-              burst(b.x, 1.15, b.z, 0xdad3c0, 4, 1.6);
+              burst(b.x, b.y, b.z, 0xdad3c0, 4, 1.6);
               sfx.hit();
             } else b.x = nx;
             const nz = b.z + b.vz * sd;
-            if (hitsWall(b.x, nz)) {
+            if (hitsWall(b.x, nz) || capHit(b.x, b.y, nz)) {
               b.vz = -b.vz;
-              b.vx += (Math.random() - 0.5) * 1.5;
-              burst(b.x, 1.15, b.z, 0xdad3c0, 4, 1.6);
+              burst(b.x, b.y, b.z, 0xdad3c0, 4, 1.6);
               sfx.hit();
             } else b.z = nz;
-            b.pos.set(b.x, 1.15, b.z);
+            const ny = b.y + b.vy * sd;
+            if (ny < BOOM_LO) {
+              b.y = BOOM_LO;
+              b.vy = Math.abs(b.vy);
+              burst(b.x, b.y, b.z, 0xdad3c0, 4, 1.6);
+              sfx.hit();
+            } else if (ny > BOOM_HI) {
+              b.y = BOOM_HI;
+              b.vy = -Math.abs(b.vy);
+              burst(b.x, b.y, b.z, 0xdad3c0, 4, 1.6);
+              sfx.hit();
+            } else b.y = ny;
+            b.pos.set(b.x, b.y, b.z);
             for (let j = 0; j < frogs.length; j++) {
               const f = frogs[j];
               if (f.dead) continue;
               if (time - (f.bhit || -9) < 0.5) continue;
               const dx = b.x - f.x,
                 dz = b.z - f.z,
-                dy = f.type === "bat" ? Math.abs(1.15 - f.y) : 0;
+                dy = Math.abs(b.y - (f.type === "bat" ? f.y : 0.55));
               if (dx * dx + dz * dz < 0.8 * 0.8 && dy < 1.0) {
                 f.bhit = time;
                 hitEnemy(f, b.pos, 6);
               }
             }
-            for (let j = 0; j < shrooms.length; j++) {
-              const sh = shrooms[j];
-              if (sh.dying) continue;
-              const dx = b.x - sh.x,
-                dz = b.z - sh.z;
-              if (dx * dx + dz * dz < 0.6 * 0.6) popShroom(sh, false);
+            if (b.y < 0.9) {
+              for (let j = 0; j < shrooms.length; j++) {
+                const sh = shrooms[j];
+                if (sh.dying) continue;
+                const dx = b.x - sh.x,
+                  dz = b.z - sh.z;
+                if (dx * dx + dz * dz < 0.6 * 0.6) popShroom(sh, false);
+              }
             }
           }
-          b.mesh.position.set(b.x, 1.15, b.z);
+          b.mesh.position.set(b.x, b.y, b.z);
           b.mesh.rotation.y += dt * 22;
         }
 
@@ -5338,7 +5496,9 @@
             }
             P.has[c.w] = true;
             if (c.w === "sling") {
-              P.ammo = Math.min(MAXAMMO, P.ammo + 3);
+              if (mode === "master")
+                P.sticks = Math.min(MAXSTICK, P.sticks + 4);
+              else P.ammo = Math.min(MAXAMMO, P.ammo + 3);
             }
             if (c.w === "box" && !P.has.sling) {
             }
@@ -5349,7 +5509,10 @@
               sling:
                 "Você encontrou " +
                 WNAME.sling +
-                "! Espaço ou clique atira. Ele também lança palitos de fósforo (X troca a munição).",
+                "! Espaço ou clique atira. " +
+                (mode === "master"
+                  ? "Aqui ele só lança palitos de fósforo."
+                  : "Ele também lança palitos de fósforo (X troca a munição)."),
               box:
                 "Você encontrou " +
                 WNAME.box +
@@ -5357,7 +5520,7 @@
               boom:
                 "Você encontrou " +
                 WNAME.boom +
-                "! Pressione B ou o botão direito para lançar. Ele volta para você e quica nas paredes.",
+                "! Pressione B ou o botão direito para lançar na direção da mira. Ele volta para você e quica nas paredes, no chão e no teto.",
             }[c.w];
             toast(msg, 5200);
           }
@@ -5367,12 +5530,16 @@
           const h = P.has,
             touch = document.body.classList.contains("touch");
           $("fire").hidden = !h.sling;
-          $("swap").classList.toggle("show", h.sling);
+          $("swap").classList.toggle("show", h.sling && mode !== "master");
+          $("amStone").hidden = mode === "master";
           $("light").classList.toggle("show", h.box);
           $("boom").classList.toggle("show", h.boom);
           $("ammoChip").hidden = !h.sling;
           const t = ["WASD andar", "mouse olhar"];
-          if (h.sling) t.push("clique ou Espaço atira", "X troca a munição");
+          if (h.sling) {
+            t.push("clique ou Espaço atira");
+            if (mode !== "master") t.push("X troca a munição");
+          }
           if (h.box) t.push("F acende o palito");
           if (h.boom) t.push("B ou botão direito: boomerangue");
           t.push("E interagir");
@@ -6054,7 +6221,7 @@
           $("fade").classList.add("on");
           setTimeout(() => {
             P.hp = Math.min(MAXHP, P.hp + 2);
-            if (P.has.sling) P.ammo = Math.max(P.ammo, 3);
+            topUp();
             buildFloor(floorIdx + 1);
             refreshControls();
             $("fade").classList.remove("on");
@@ -6063,7 +6230,7 @@
             toast(
               !cfg.door
                 ? "Chegue até o livro de luz."
-                : CHEST_AT[floorIdx] && !chestOpened[floorIdx]
+                : CHEST_AT[floorIdx] && !cfg.noChest && !chestOpened[floorIdx]
                   ? "Há um baú neste andar. Encontre também os 3 anciões."
                   : cfg.dark
                     ? "Há salas escuras aqui. Lance um palito aceso em velas e tochas apagadas."
@@ -6092,7 +6259,7 @@
           P.hp = MAXHP;
           P.ammo = 0;
           P.sticks = 0;
-          P.sel = "stone";
+          P.sel = mode === "master" ? "match" : "stone";
           P.cdB = 0;
           P.has.sling = P.has.box = P.has.boom = false;
           ms.lit = ms.burnt = false;
@@ -6106,13 +6273,17 @@
           $("hud").hidden = false;
           banner("Andar 1", cfg.name);
           toast(
-            "Você começa sem arma. Procure um baú neste andar e junte pedrinhas e palitos no chão.",
+            mode === "peace"
+              ? "Encontre os 3 anciões. Cada um guarda uma chave."
+              : mode === "master"
+                ? "Você começa sem arma. Procure um baú e junte palitos de fósforo no chão."
+                : "Você começa sem arma. Procure um baú neste andar e junte pedrinhas e palitos no chão.",
             4200,
           );
         }
         function restartFloor() {
           P.hp = MAXHP;
-          if (P.has.sling) P.ammo = Math.max(P.ammo, 3);
+          topUp();
           ms.lit = false;
           buildFloor(floorIdx);
           refreshControls();
@@ -6133,7 +6304,7 @@
         };
         function nextQ(e) {
           if (e.di >= e.deck.length) {
-            e.deck = shuffle(POOLS[e.id][floorIdx].slice());
+            e.deck = shuffle(qPool(e.id, floorIdx).slice());
             e.di = 0;
           }
           return e.deck[e.di];
@@ -6197,7 +6368,7 @@
           const K = KINDS[quiz.e.k];
           const btns = $("opts").children,
             o = quiz.opts[i];
-          const hard = floorIdx >= 3;
+          const hard = floorIdx >= 3 || mode === "master";
           for (let j = 0; j < btns.length; j++) {
             btns[j].disabled = true;
             if (quiz.opts[j].c && !hard) btns[j].classList.add("good");
@@ -6835,6 +7006,42 @@
         });
 
         /* telas */
+        const MODE_IDS = {
+          peace: "mPeace",
+          easy: "mEasy",
+          normal: "mNormal",
+          master: "mMaster",
+        };
+        const MODE_DESC = {
+          peace:
+            "Só as salas e os anciões: sem inimigos, sem escuro e sem armas.",
+          easy: "Você, os sapos e os anciões.",
+          normal: "A aventura completa.",
+          master:
+            "Todos os inimigos em todos os andares, salas sem vela acesa, só palitos de fósforo e as perguntas mais difíceis.",
+        };
+        function setMode(m, save) {
+          if (!MODE_IDS[m]) m = "normal";
+          mode = m;
+          for (const k in MODE_IDS)
+            $(MODE_IDS[k]).setAttribute(
+              "aria-checked",
+              k === m ? "true" : "false",
+            );
+          $("modeDesc").textContent = MODE_DESC[m];
+          if (save) {
+            try {
+              localStorage.setItem("tds-mode", m);
+            } catch (e) {}
+          }
+        }
+        for (const k in MODE_IDS)
+          $(MODE_IDS[k]).addEventListener("click", () => setMode(k, true));
+        try {
+          setMode(localStorage.getItem("tds-mode") || "normal", false);
+        } catch (e) {
+          setMode("normal", false);
+        }
         $("go").addEventListener("click", () => {
           ensureAudio();
           $("start").hidden = true;
@@ -6846,7 +7053,13 @@
         });
         $("again").addEventListener("click", () => {
           $("win").hidden = true;
-          newGame();
+          $("hud").hidden = true;
+          $("start").hidden = false;
+          state = "start";
+          runSeed = Math.floor(Math.random() * 1e9);
+          buildFloor(0);
+          P.x = S * 1.5;
+          P.z = S * 1.5;
         });
         $("qnext").addEventListener("click", quizNext);
         $("qclose").addEventListener("click", closeQuiz);
